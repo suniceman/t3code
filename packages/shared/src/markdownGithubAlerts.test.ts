@@ -37,6 +37,12 @@ describe("remarkGithubAlerts", () => {
     expect(html).toContain("Changes live transcript routing.");
   });
 
+  it.each(["  ", "\\"])("accepts a hard break after the marker (%j)", (suffix) => {
+    expect(renderMarkdown(`> [!TIP]${suffix}\n> **Body**`)).toBe(
+      '<blockquote data-alert="tip">\n<p><strong>Body</strong></p>\n</blockquote>',
+    );
+  });
+
   it("recognizes an alert whose marker line ends in a lone CR", () => {
     expect(renderMarkdown("> [!NOTE]\r> **Bold** body.")).toBe(
       '<blockquote data-alert="note">\n<p><strong>Bold</strong> body.</p>\n</blockquote>',
